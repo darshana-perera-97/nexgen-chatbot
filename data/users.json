@@ -1,0 +1,11 @@
+[
+  {
+    "userId": "550e8400-e29b-41d4-a716-446655440001",
+    "name": "Admin User",
+    "email": "admin@nexgen.com",
+    "passwordHash": "12345678",
+    "company": "NexGen Corp",
+    "chatbotId": "550e8400-e29b-41d4-a716-446655440101",
+    "createdAt": "2025-01-01T10:00:00Z"
+  }
+]

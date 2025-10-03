@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Chatbot Embed Snippet</title>
+</head>
+<body>
+    <h1>NexGen Chatbot Embed Snippet</h1>
+    
+    <h2>Basic Embed Code</h2>
+    <p>Copy and paste this code into your website to embed the chat widget:</p>
+    
+    <pre><code>&lt;!-- NexGen Chatbot Widget --&gt;
+&lt;script&gt;
+  (function(){
+    window.openChatbot = function(chatbotId){
+      const overlay = document.createElement('div');
+      overlay.id = 'chat-overlay';
+      overlay.style = 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,0.6);';
+      
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://chat.YOUR_DOMAIN/?chatbotId=' + encodeURIComponent(chatbotId);
+      iframe.style = 'position:absolute;right:0;bottom:0;width:420px;height:700px;border:0;border-radius:8px;';
+      
+      overlay.appendChild(iframe);
+      overlay.onclick = function(e){ 
+        if(e.target===overlay) overlay.remove(); 
+      };
+      
+      document.body.appendChild(overlay);
+    };
+    
+    // Auto-insert launcher button
+    const btn = document.createElement('button');
+    btn.innerText = 'Chat';
+    btn.style = 'position:fixed;right:20px;bottom:20px;z-index:2147483647;padding:12px 20px;border-radius:50px;background:#007bff;color:white;border:none;cursor:pointer;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,0.2);';
+    btn.onclick = function(){ 
+      openChatbot('REPLACE_CHATBOT_ID'); 
+    };
+    
+    document.body.appendChild(btn);
+  })();
+&lt;/script&gt;</code></pre>
+
+    <h2>Advanced Embed Code with Customization</h2>
+    <p>For more control over the widget appearance and behavior:</p>
+    
+    <pre><code>&lt;!-- NexGen Chatbot Widget (Advanced) --&gt;
+&lt;script&gt;
+  (function(){
+    // Configuration
+    const config = {
+      chatbotId: 'REPLACE_CHATBOT_ID',
+      chatUrl: 'https://chat.YOUR_DOMAIN/',
+      buttonText: 'Chat',
+      buttonColor: '#007bff',
+      buttonPosition: { right: '20px', bottom: '20px' },
+      iframeSize: { width: '420px', height: '700px' },
+      autoShow: false // Set to true to auto-show chat
+    };
+    
+    window.openChatbot = function(chatbotId){
+      const overlay = document.createElement('div');
+      overlay.id = 'chat-overlay';
+      overlay.style = `
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        background: rgba(0,0,0,0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      `;
+      
+      const iframe = document.createElement('iframe');
+      iframe.src = config.chatUrl + '?chatbotId=' + encodeURIComponent(chatbotId || config.chatbotId);
+      iframe.style = `
+        width: ${config.iframeSize.width};
+        height: ${config.iframeSize.height};
+        border: 0;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      `;
+      
+      overlay.appendChild(iframe);
+      overlay.onclick = function(e){ 
+        if(e.target===overlay) overlay.remove(); 
+      };
+      
+      document.body.appendChild(overlay);
+    };
+    
+    // Create launcher button
+    const btn = document.createElement('button');
+    btn.innerText = config.buttonText;
+    btn.style = `
+      position: fixed;
+      right: ${config.buttonPosition.right};
+      bottom: ${config.buttonPosition.bottom};
+      z-index: 2147483647;
+      padding: 12px 20px;
+      border-radius: 50px;
+      background: ${config.buttonColor};
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    `;
+    
+    btn.onmouseover = function() {
+      this.style.transform = 'scale(1.05)';
+      this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+    };
+    
+    btn.onmouseout = function() {
+      this.style.transform = 'scale(1)';
+      this.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+    };
+    
+    btn.onclick = function(){ 
+      openChatbot(config.chatbotId); 
+    };
+    
+    document.body.appendChild(btn);
+    
+    // Auto-show chat if configured
+    if (config.autoShow) {
+      setTimeout(() => {
+        openChatbot(config.chatbotId);
+      }, 2000);
+    }
+  })();
+&lt;/script&gt;</code></pre>
+
+    <h2>Mobile-Optimized Embed Code</h2>
+    <p>Optimized for mobile devices:</p>
+    
+    <pre><code>&lt;!-- NexGen Chatbot Widget (Mobile) --&gt;
+&lt;script&gt;
+  (function(){
+    const isMobile = window.innerWidth <= 768;
+    
+    window.openChatbot = function(chatbotId){
+      const overlay = document.createElement('div');
+      overlay.id = 'chat-overlay';
+      overlay.style = 'position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,0.6);';
+      
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://chat.YOUR_DOMAIN/?chatbotId=' + encodeURIComponent(chatbotId);
+      
+      if (isMobile) {
+        iframe.style = 'position:absolute;top:0;left:0;width:100%;height:100%;border:0;';
+      } else {
+        iframe.style = 'position:absolute;right:0;bottom:0;width:420px;height:700px;border:0;border-radius:8px;';
+      }
+      
+      overlay.appendChild(iframe);
+      overlay.onclick = function(e){ 
+        if(e.target===overlay) overlay.remove(); 
+      };
+      
+      document.body.appendChild(overlay);
+    };
+    
+    const btn = document.createElement('button');
+    btn.innerText = '💬';
+    btn.style = `
+      position: fixed;
+      right: ${isMobile ? '15px' : '20px'};
+      bottom: ${isMobile ? '15px' : '20px'};
+      z-index: 2147483647;
+      width: ${isMobile ? '50px' : '60px'};
+      height: ${isMobile ? '50px' : '60px'};
+      border-radius: 50%;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: ${isMobile ? '20px' : '24px'};
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    `;
+    
+    btn.onclick = function(){ 
+      openChatbot('REPLACE_CHATBOT_ID'); 
+    };
+    
+    document.body.appendChild(btn);
+  })();
+&lt;/script&gt;</code></pre>
+
+    <h2>Instructions</h2>
+    <ol>
+        <li>Replace <code>YOUR_DOMAIN</code> with your actual domain where the chat app is hosted</li>
+        <li>Replace <code>REPLACE_CHATBOT_ID</code> with the actual chatbot ID</li>
+        <li>Customize colors, positioning, and text as needed</li>
+        <li>Test the widget on your website</li>
+    </ol>
+
+    <h2>Hosting Instructions</h2>
+    <ol>
+        <li>Build the React app: <code>npm run build</code></li>
+        <li>Upload the <code>build</code> folder contents to your web server</li>
+        <li>Ensure CORS headers are properly configured</li>
+        <li>Test the iframe URL: <code>https://yourdomain.com/?chatbotId=test123</code></li>
+    </ol>
+</body>
+</html>
